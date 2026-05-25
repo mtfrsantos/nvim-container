@@ -15,5 +15,6 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
       - ${XAUTHORITY}:/home/mtfrsantos/.Xauthority:ro
       - ${HOME}/Documents:/home/mtfrsantos/Documents
+      - ${HOME}/.ssh:/home/mtfrsantos/.ssh
     stdin_open: true
     tty: true
