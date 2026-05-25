@@ -1,0 +1,19 @@
+services:
+  dev-container:
+    build:
+      context: .
+      dockerfile: dockerfile
+      args:
+        USER_UID: ${USER_UID:-1000}
+        USER_GID: ${USER_GID:-1000}
+    image: dev-container:latest
+    container_name: dev-container
+    environment:
+      - DISPLAY=${DISPLAY}
+      - XAUTHORITY=/home/mtfrsantos/.Xauthority
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${XAUTHORITY}:/home/mtfrsantos/.Xauthority:ro
+      - ${HOME}/Documents:/home/mtfrsantos/Documents
+    stdin_open: true
+    tty: true
